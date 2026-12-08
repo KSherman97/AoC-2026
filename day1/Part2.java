@@ -2,21 +2,22 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- * Advent of Code Day 1
- * Kyle Sherman
+ * Advent of Code Day 1 Part 2
+ * @author Kyle Sherman 12/7/2026
  */
 
 /**
  * Reads input dataset and places values in a HashMap.
  * Parses the map to determine the three most common keys, then multiplies them together.
  */
-public class Main {
+public class Part2 {
     public static void main(String args[]) {
         final String fileName = "input.csv";
         final Map<Integer, Integer> foundMap = populateMapFromDataset(fileName);
@@ -35,7 +36,7 @@ public class Main {
 
         try (Stream<String> lines = Files.lines(Paths.get(pFileName))) {
             final List<String[]> rows = lines
-                .skip(1)
+                .skip(0)
                 .map(line -> line.split("\n"))
                 .toList();
             for (String[] row : rows) {
@@ -59,7 +60,8 @@ public class Main {
     private static void printOrderedMap(Map<Integer, Integer> countMap) {
         final Long finalValue =
             countMap.entrySet().stream()
-                .sorted(Collections.reverseOrder(Map.Entry.comparingByValue()))
+                .sorted(Map.Entry.<Integer, Integer>comparingByValue()
+                    .thenComparing(Map.Entry.comparingByKey())) 
                 .limit(3)
                 .mapToLong(Map.Entry::getKey)
                 .reduce(1, (a,b) -> a * b);
